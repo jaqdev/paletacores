@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Paleta de Cores</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .bloco {
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      border-radius: 10px;
+      color: #fff;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background-color: #333;
+      color: white;
+    }
+    button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h2>Gerador de Paleta de Cores</h2>
+  <div class="container">
+    <div class="bloco">#000000</div>
+    <div class="bloco">#000000</div>
+    <div class="bloco">#000000</div>
+    <div class="bloco">#000000</div>
+    <div class="bloco">#000000</div>
+  </div>
+  <button onclick="gerarCores()">Gerar Paleta</button>
+
+  <script>
+    function gerarCorAleatoria() {
+      let letras = "0123456789ABCDEF";
+      let cor = "#";
+      for (let i = 0; i < 6; i++) {
+        cor += letras[Math.floor(Math.random() * 16)];
+      }
+      return cor;
+    }
+
+    function gerarCores() {
+      let blocos = document.querySelectorAll(".bloco");
+      blocos.forEach(bloco => {
+        let cor = gerarCorAleatoria();
+        bloco.style.backgroundColor = cor;
+        bloco.innerText = cor;
+      });
+    }
+  </script>
+</body>
+</html>
